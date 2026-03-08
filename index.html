@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SafeRoute-360 + Disaster Relief Supply Chain</title>
+
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <link rel="stylesheet" href="./style.css"/>
+</head>
+
+<body>
+  <div class="topbar hidden" id="topbar">
+    <div class="inner">
+      <div class="left">
+        <div class="brand"> SafeRoute <span class="brandBadge">SUPPLY</span></div>
+        <div class="pill" id="whoamiPill">—</div>
+        <div class="pill" id="netPill">Checking network…</div>
+      </div>
+
+      <div class="right">
+        <select id="areaSelectTop" class="hidden"></select>
+        <button class="btn ghost small" id="btnGPS">📍 Use My GPS</button>
+        <button class="btn ghost small" id="btnLogout">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="fab" id="fabSOS">
+    <button class="btn danger" id="btnSOS">🚨 SOS</button>
+  </div>
+
+  <div class="container">
+
+    <div style="background: linear-gradient(rgba(27, 58, 125, 0.75), rgba(250, 250, 250, 0.466)), url('./bg1.jpeg') center/cover no-repeat; border-radius: 8px; padding: 60px 30px; text-align: center; margin-bottom: 30px; color: white; box-shadow: 0 8px 24px rgba(0,0,0,0.15);">
+      <h1 style="margin: 0 0 12px 0; font-size: 36px; font-weight: 800; letter-spacing: -0.5px; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">SafeRoute-360</h1>
+      <p style="margin: 0 0 8px 0; font-size: 18px; opacity: 0.95; font-weight: 500; text-shadow: 0 1px 3px rgba(0,0,0,0.5);">Disaster Relief Supply Chain Management System</p>
+      <p style="margin: 0; font-size: 14px; opacity: 0.9; text-shadow: 0 1px 2px rgba(0,0,0,0.5);">Coordinated Emergency Response and Resource Distribution</p>
+    </div>
+
+    <div class="grid three" style="margin-bottom: 30px; gap: 16px;">
+      <div class="card" style="text-align: center; padding: 12px;">
+        <img src="./img1.jpeg" alt="Disaster Relief Operations" style="width: 100%; height: 180px; object-fit: cover; border-radius: 6px; margin-bottom: 12px; background: #E8ECEF;">
+        <h3 style="margin: 0 0 8px 0; font-size: 16px; font-weight: 600;">Disaster Relief Operations</h3>
+        <p style="margin: 0; font-size: 12px; color: #6B6B6B;">Emergency response and supply coordination</p>
+      </div>
+      <div class="card" style="text-align: center; padding: 12px;">
+        <img src="./img2.jpeg" alt="Rescue Teams" style="width: 100%; height: 180px; object-fit: cover; border-radius: 6px; margin-bottom: 12px; background: #E8ECEF;">
+        <h3 style="margin: 0 0 8px 0; font-size: 16px; font-weight: 600;">Rescue & Support Teams</h3>
+        <p style="margin: 0; font-size: 12px; color: #6B6B6B;">Professional disaster management personnel</p>
+      </div>
+      <div class="card" style="text-align: center; padding: 12px;">
+        <img src="./img3.jpeg" alt="Supply Chain" style="width: 100%; height: 180px; object-fit: cover; border-radius: 6px; margin-bottom: 12px; background: #E8ECEF;">
+        <h3 style="margin: 0 0 8px 0; font-size: 16px; font-weight: 600;">Supply Chain Management</h3>
+        <p style="margin: 0; font-size: 12px; color: #6B6B6B;">Efficient resource distribution network</p>
+      </div>
+    </div>
+
+    <div class="card" style="background: #F5F7FA; border: 1px solid #E8ECEF;">
+      <div style="text-align: center; margin-bottom: 20px;">
+        <h3 style="margin: 0 0 4px 0; font-size: 16px; font-weight: 600; color: #1B3A7D;">Partner Disaster Management Teams</h3>
+        <p style="margin: 0; font-size: 12px; color: #6B6B6B;">Coordinated agencies and organizations</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; text-align: center;">
+        <div style="padding: 16px; border-radius: 6px; background: white; border: 1px solid #E8ECEF; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+          <img src="./ndrf.jpeg" alt="NDRF" style="height: 50px; object-fit: contain; margin-bottom: 8px;">
+          <div style="font-size: 12px; font-weight: 600; color: #1B3A7D;">NDRF</div>
+        </div>
+        <div style="padding: 16px; border-radius: 6px; background: white; border: 1px solid #E8ECEF; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+          <img src="./sdrf.jpeg" alt="SDRF" style="height: 50px; object-fit: contain; margin-bottom: 8px;">
+          <div style="font-size: 12px; font-weight: 600; color: #1B3A7D;">SDRF</div>
+        </div>
+        <div style="padding: 16px; border-radius: 6px; background: white; border: 1px solid #E8ECEF; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+          <img src="./ngo.jpeg" alt="NGO Partners" style="height: 50px; object-fit: contain; margin-bottom: 8px;">
+          <div style="font-size: 12px; font-weight: 600; color: #1B3A7D;">NGO Partners</div>
+        </div>
+      </div>
+    </div>
+
+  <div class="container">
+
+    <section id="screenLogin" class="card">
+      <h2>SafeRoute-360 + Disaster Relief Supply Chain</h2>
+      <p class="muted">
+        Admin / Shelter Manager / Supplier / User.
+      </p>
+
+      <div class="grid three">
+        <div>
+          <label>Role</label>
+          <select id="loginRole">
+            <option value="admin">Admin</option>
+            <option value="manager">Shelter Manager</option>
+            <option value="supplier">Stock Supplier</option>
+            <option value="user">User</option>
+          </select>
+        </div>
+
+        <div id="boxLoginUser">
+          <label id="loginLabelUser">Username / Name</label>
+          <input id="loginUser" placeholder="admin / mgr1 / sup1 / Lokesh"/>
+        </div>
+
+        <div>
+          <label>Area</label>
+          <select id="loginArea"></select>
+        </div>
+      </div>
+
+      <div id="boxLoginPass">
+        <label>Password</label>
+        <input id="loginPass" type="password" placeholder="admin123 / manager123 / supplier123"/>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px">
+        <button class="btn primary" id="btnLogin">Login</button>
+        <button class="btn ghost" id="btnReset" style="border-color: #ef4444; color: #ef4444;">Reset Demo Data</button>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h3>Demo Credentials</h3>
+        <div class="grid four">
+          <div class="item">
+            <div class="mono"><b>Admin</b></div>
+            <div class="muted mono">admin / admin123</div>
+          </div>
+          <div class="item">
+            <div class="mono"><b>Manager</b></div>
+            <div class="muted mono">mgr1 / manager123</div>
+          </div>
+          <div class="item">
+            <div class="mono"><b>Supplier</b></div>
+            <div class="muted mono">sup1 / supplier123</div>
+          </div>
+          <div class="item">
+            <div class="mono"><b>User</b></div>
+            <div class="muted mono">Type any name (no password)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenAdmin" class="hidden">
+      <div style="background: linear-gradient(135deg, #1B3A7D 0%, #2C5AA0 100%); border-radius: 8px; padding: 30px; margin-bottom: 20px; color: white; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.12);">
+        <h2 style="margin: 0 0 4px 0; font-size: 24px; font-weight: 700;">Admin Control Center</h2>
+        <p style="margin: 0; font-size: 13px; opacity: 0.9;">Disaster Relief Supply Chain Management</p>
+      </div>
+
+      <div class="row">
+        <div class="card" style="flex:1; min-width:320px">
+          <h3 style="margin: 0 0 8px 0; display: flex; align-items: center; gap: 8px;"><span>⚡</span> Dashboard</h3>
+          <p class="muted">Shelters + Stock Hubs + Orders + SOS + Messages.</p>
+
+          <div class="grid two">
+            <div class="item">
+              <div class="muted">Total Shelters</div>
+              <div class="big" id="adminTotalShelters">0</div>
+            </div>
+            <div class="item">
+              <div class="muted">Open SOS</div>
+              <div class="big" id="adminOpenSOS">0</div>
+            </div>
+          </div>
+
+          <div class="grid two" style="margin-top:12px">
+            <div class="item">
+              <div class="muted">Open Orders</div>
+              <div class="big" id="adminOpenOrders">0</div>
+            </div>
+            <div class="item">
+              <div class="muted">Active Shipments</div>
+              <div class="big" id="adminActiveShipments">0</div>
+            </div>
+          </div>
+
+          <div class="sosBanner" style="margin-top:12px">
+            Live: Messages + SOS + Orders + Shipments update instantly (Firestore)
+          </div>
+        </div>
+
+        <div class="card" style="flex:1.6; min-width:340px">
+          <h3>Live Map (Shelters + Hubs)</h3>
+          <div id="mapAdmin"></div>
+          <p class="muted" style="margin:10px 0 0 0">
+            <span class="pill"><span class="dot g"></span>Green</span>
+            <span class="pill"><span class="dot y"></span>Yellow</span>
+            <span class="pill"><span class="dot r"></span>Red</span>
+            <span class="pill"><span class="dot b"></span>Hub</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:16px">
+        <div class="card" style="flex:1.1; min-width:340px">
+          <h3>Supply Hubs (Stock)</h3>
+          <div id="adminHubsList" class="list"></div>
+        </div>
+
+        <div class="card" style="flex:1.9; min-width:360px">
+          <h3>Orders</h3>
+          <div id="adminOrdersList" class="list"></div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:16px">
+        <div class="card" style="flex:1.3; min-width:360px">
+          <h3>Messages Inbox</h3>
+          <div id="adminMessagesList" class="list"></div>
+        </div>
+
+        <div class="card" style="flex:1.3; min-width:360px">
+          <h3>SOS Alerts</h3>
+          <div id="adminSOSList" class="list"></div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:16px">
+        <div class="card" style="flex:1; min-width:360px">
+          <h3 style="display: flex; align-items: center; gap: 8px; margin: 0 0 12px 0;">🏛 Shelters (Active)</h3>
+          <div id="adminSheltersList" class="grid two"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenManager" class="hidden">
+      <div style="background: linear-gradient(135deg, #27AE60 0%, #1E8449 100%); border-radius: 8px; padding: 30px; margin-bottom: 20px; color: white; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.12);">
+        <h2 style="margin: 0 0 4px 0; font-size: 24px; font-weight: 700;">Shelter Manager Portal</h2>
+        <p style="margin: 0; font-size: 13px; opacity: 0.9;">Manage shelter operations and inventory</p>
+      </div>
+
+      <div class="row">
+        <div class="card" style="flex:1; min-width:340px">
+          <h3 style="display: flex; align-items: center; gap: 8px; margin: 0 0 12px 0;">📋 Shelter Management</h3>
+          <p class="muted">Update shelter status + inventory + request stock from nearest hub.</p>
+
+          <div class="item">
+            <div class="muted">Select Shelter Portal</div>
+            <label>Shelter</label>
+            <select id="mgrShelterSelect"></select>
+
+            <div style="margin-top:10px; font-size:18px; font-weight:900" id="mgrShelterName">—</div>
+            <div class="muted" id="mgrShelterMeta">—</div>
+          </div>
+
+          <div class="grid two" style="margin-top:12px">
+            <div>
+              <label>Occupied (people)</label>
+              <input id="mgrOccupied" type="number" min="0" />
+            </div>
+            <div>
+              <label>Shelter Open?</label>
+              <select id="mgrOpen">
+                <option value="true">Open</option>
+                <option value="false">Closed</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid three" style="margin-top:12px">
+            <div>
+              <label>Food</label>
+              <select id="mgrFood">
+                <option value="available">Available</option>
+                <option value="low">Low</option>
+                <option value="out">Out</option>
+              </select>
+            </div>
+            <div>
+              <label>Water</label>
+              <select id="mgrWater">
+                <option value="available">Available</option>
+                <option value="low">Low</option>
+                <option value="out">Out</option>
+              </select>
+            </div>
+            <div>
+              <label>Medical</label>
+              <select id="mgrMedical">
+                <option value="available">Available</option>
+                <option value="limited">Limited</option>
+                <option value="none">Not available</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap">
+            <button class="btn primary" id="btnMgrSave">Save Shelter Update</button>
+            <button class="btn ghost" id="btnMgrRefresh">Refresh</button>
+          </div>
+        </div>
+
+        <div class="card" style="flex:1.2; min-width:360px">
+          <h3>Map View (Selected Shelter + Nearest Hub)</h3>
+          <div id="mapManager"></div>
+          <div class="muted" style="margin-top:8px" id="mgrNearestHubText">—</div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:16px">
+        <div class="card" style="flex:1.2; min-width:360px">
+          <h3>Inventory (Quantities + Units)</h3>
+          <div class="muted" style="margin-bottom:10px">
+            Low-stock is calculated using <b>Days of Cover</b> (based on occupied people and daily usage).
+          </div>
+          <div id="mgrInventoryBox" class="list"></div>
+        </div>
+
+        <div class="card" style="flex:1.8; min-width:360px">
+          <h3>Request Stock (to Hub)</h3>
+
+          <div class="grid two">
+            <div>
+              <label>Select Hub (auto nearest)</label>
+              <select id="mgrHubSelect"></select>
+            </div>
+            <div>
+              <label>Needed-by</label>
+              <select id="mgrNeededBy">
+                <option value="6h">Within 6 hours</option>
+                <option value="12h">Within 12 hours</option>
+                <option value="24h" selected>Within 24 hours</option>
+                <option value="48h">Within 48 hours</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="muted" style="margin-top:10px">
+            ✅ Equal priority to all shelters. Supplier allocates fairly if hub stock is limited.
+          </div>
+
+          <div id="mgrOrderForm" class="list" style="margin-top:10px"></div>
+
+          <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap; justify-content:flex-end">
+            <button class="btn ghost" id="btnMgrAutoFill">Auto-fill from shortages</button>
+            <button class="btn primary" id="btnMgrPlaceOrder">Place Order</button>
+          </div>
+
+          <div class="card" style="margin-top:14px">
+            <h3>My Orders</h3>
+            <div id="mgrOrdersList" class="list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenSupplier" class="hidden">
+      <div style="background: linear-gradient(135deg, #2980B9 0%, #1F5A96 100%); border-radius: 8px; padding: 30px; margin-bottom: 20px; color: white; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.12);">
+        <h2 style="margin: 0 0 4px 0; font-size: 24px; font-weight: 700;">Stock Hub Management</h2>
+        <p style="margin: 0; font-size: 13px; opacity: 0.9;">Supply distribution and inventory allocation</p>
+      </div>
+
+      <div class="row">
+        <div class="card" style="flex:1; min-width:340px">
+          <h3 style="display: flex; align-items: center; gap: 8px; margin: 0 0 12px 0;">📦 Stock Hub Operations</h3>
+          <p class="muted">Acknowledge orders → Fair allocate → Dispatch → Track shipments.</p>
+
+          <div class="item">
+            <div class="muted">Select Hub</div>
+            <select id="supHubSelect"></select>
+            <div style="margin-top:10px; font-size:18px; font-weight:900" id="supHubName">—</div>
+            <div class="muted" id="supHubMeta">—</div>
+          </div>
+
+          <div class="grid two" style="margin-top:12px">
+            <button class="btn primary" id="btnSupAllocate">Run Fair Allocation</button>
+            <button class="btn ghost" id="btnSupRefresh">Refresh</button>
+          </div>
+
+          <div class="card" style="margin-top:14px">
+            <h3>Hub Stock</h3>
+            <div id="supStockList" class="list"></div>
+          </div>
+        </div>
+
+        <div class="card" style="flex:1.2; min-width:360px">
+          <h3>Hub + Deliveries Map</h3>
+          <div id="mapSupplier"></div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:16px">
+        <div class="card" style="flex:1.4; min-width:360px">
+          <h3>Incoming Orders</h3>
+          <div id="supOrdersList" class="list"></div>
+        </div>
+
+        <div class="card" style="flex:1.1; min-width:360px">
+          <h3>Shipments</h3>
+          <div id="supShipmentsList" class="list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenUser" class="hidden">
+      <div style="background: linear-gradient(135deg, #E8A90A 0%, #C17E0A 100%); border-radius: 8px; padding: 30px; margin-bottom: 20px; color: white; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.12);">
+        <h2 style="margin: 0 0 4px 0; font-size: 24px; font-weight: 700;">Emergency Services Portal</h2>
+        <p style="margin: 0; font-size: 13px; opacity: 0.9;">Find nearest shelter and emergency assistance</p>
+      </div>
+
+      <div class="row">
+        <div class="card" style="flex:2; min-width:360px">
+          <div class="userHead">
+            <div>
+              <h3 style="display: flex; align-items: center; gap: 8px; margin: 0 0 4px 0;">📍 Find Shelter</h3>
+              <p class="muted">Pick area or use GPS → see shelters with live status colors.</p>
+            </div>
+            <button class="btn danger" id="btnSOS2">⚡ SOS</button>
+          </div>
+
+          <h3 style="margin-top:10px;">Live Shelter Map</h3>
+          <div id="map"></div>
+
+          <div class="row" style="margin-top:12px">
+            <div class="card" style="flex:1; min-width:280px">
+              <h3>Recommended Shelter ★</h3>
+              <div id="recommendedBox" class="item"></div>
+            </div>
+
+            <div class="card" style="flex:1.2; min-width:300px">
+              <h3>Shelter Details</h3>
+              <div id="shelterDetails" class="item muted">Click a shelter marker to view details.</div>
+              <div style="margin-top:10px">
+                <button class="btn primary small" id="btnMsgAdmin">Message Admin</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="flex:1; min-width:320px">
+          <h3>Messages</h3>
+          <p class="muted">Your messages + admin replies appear here.</p>
+          <div id="userMsgThread" class="list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="modalMsg" class="hidden modal">
+      <div class="card">
+        <h3>Send Message to Admin</h3>
+        <label>Message</label>
+        <textarea id="msgText" placeholder="Example: We are 4 people, need medical support. Which shelter is safe?"></textarea>
+
+        <div class="modalActions">
+          <button class="btn ghost" id="btnMsgCancel">Cancel</button>
+          <button class="btn primary" id="btnMsgSend">Send</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="modalSOS" class="hidden modal">
+      <div class="card">
+        <h3>🚨 Send SOS</h3>
+        <p class="muted">Creates an SOS ticket for Admin with your location.</p>
+
+        <label>Reason</label>
+        <select id="sosReason">
+          <option value="Medical emergency">Medical emergency</option>
+          <option value="Rescue needed / trapped">Rescue needed / trapped</option>
+          <option value="No shelter nearby">No shelter nearby</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label>Message</label>
+        <textarea id="sosMsg" placeholder="Example: My family is stuck near waterlogged area, need help."></textarea>
+
+        <div class="modalActions">
+          <button class="btn ghost" id="btnSOSCancel">Cancel</button>
+          <button class="btn danger" id="btnSOSSend">Send SOS</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="./firebase.js"></script>
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
